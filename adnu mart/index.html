@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdNU Mart — Atenean Marketplace</title>
+    <meta name="description"
+        content="AdNU Mart is the exclusive student marketplace for Ateneo de Naga University. Buy, sell, and review within the Atenean community.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===================== HEADER ===================== -->
+    <header id="mainHeader">
+        <div class="header-inner">
+            <a href="#" class="logo" id="logoLink">
+                <span class="logo-icon">🛍️</span>
+                <span class="logo-text">AdNU <strong>Mart</strong></span>
+            </a>
+
+            <nav id="userNav" class="hidden">
+                <ul class="nav-links" role="navigation" aria-label="Main navigation">
+                    <li><a href="#" id="nav-home" data-target="homeSection" class="nav-link active"><span
+                                class="nav-icon">🏠</span>Home</a></li>
+                    <li><a href="#" id="nav-search" data-target="searchSection" class="nav-link"><span
+                                class="nav-icon">🔍</span>Browse</a></li>
+                    <li><a href="#" id="nav-sell" data-target="sellSection" class="nav-link"><span
+                                class="nav-icon">📦</span>Sell</a></li>
+                    <li><a href="#" id="nav-reviews" data-target="reviewSection" class="nav-link"><span
+                                class="nav-icon">⭐</span>Reviews</a></li>
+                </ul>
+
+                <div class="header-actions">
+                    <div class="user-pill" id="userPill">
+                        <div class="user-avatar" id="userAvatar">?</div>
+                        <span id="currentUser"></span>
+                    </div>
+                    <button id="logoutBtn" class="btn-ghost" aria-label="Logout">Logout</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================== MAIN ===================== -->
+    <main id="appMain">
+
+        <!-- Toast notification -->
+        <div id="toast" class="toast hidden" role="alert" aria-live="polite"></div>
+
+        <!-- -------- AUTH: Login -------- -->
+        <section id="loginSection" class="auth-screen" aria-labelledby="loginHeading">
+            <div class="auth-card">
+                <div class="auth-brand">
+                    <div class="brand-badge">🛍️</div>
+                    <h1 id="loginHeading" class="brand-name">AdNU Mart</h1>
+                    <p class="brand-tagline">The exclusive marketplace for Ateneans</p>
+                </div>
+
+                <form id="loginForm" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="emailInput" class="form-label">Your Gbox Email</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">✉️</span>
+                            <input type="email" id="emailInput" class="form-input"
+                                placeholder="yourname@gbox.adnu.edu.ph" autocomplete="email" required>
+                        </div>
+                        <p id="errorMsg" class="field-error hidden" role="alert">⚠️ Access denied. Must be a valid
+                            @gbox.adnu.edu.ph address.</p>
+                    </div>
+                    <button type="submit" id="loginBtn" class="btn-primary btn-full">
+                        <span>Verify Email</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </form>
+
+                <p class="auth-note">Only students with a valid Gbox account may access the marketplace.</p>
+            </div>
+
+            <div class="auth-decoration" aria-hidden="true">
+                <div class="deco-bubble deco-1"></div>
+                <div class="deco-bubble deco-2"></div>
+                <div class="deco-bubble deco-3"></div>
+            </div>
+        </section>
+
+        <!-- -------- AUTH: Profile Setup -------- -->
+        <section id="profileSetupSection" class="auth-screen hidden" aria-labelledby="profileHeading">
+            <div class="auth-card">
+                <div class="auth-brand">
+                    <div class="brand-badge">👋</div>
+                    <h2 id="profileHeading" class="brand-name">Almost there!</h2>
+                    <p class="brand-tagline">Set up your marketplace identity</p>
+                </div>
+
+                <form id="profileForm" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="profileName" class="form-label">Full Name</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input type="text" id="profileName" class="form-input" placeholder="e.g. Juan dela Cruz"
+                                required autocomplete="name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileUsername" class="form-label">Username</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">@</span>
+                            <input type="text" id="profileUsername" class="form-input" placeholder="e.g. cool_atenean"
+                                required autocomplete="username">
+                        </div>
+                    </div>
+                    <button type="submit" id="completeProfileBtn" class="btn-primary btn-full">
+                        <span>Enter Marketplace</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="auth-decoration" aria-hidden="true">
+                <div class="deco-bubble deco-1"></div>
+                <div class="deco-bubble deco-2"></div>
+                <div class="deco-bubble deco-3"></div>
+            </div>
+        </section>
+
+        <!-- -------- HOME -------- -->
+        <section id="homeSection" class="page-section hidden" aria-labelledby="homeHeading">
+
+            <div class="hero-banner">
+                <div class="hero-text">
+                    <h2 id="welcomeText" class="hero-title">Welcome to AdNU Mart</h2>
+                    <p class="hero-sub">Discover products, services, and opportunities from your fellow Ateneans.</p>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-badge" id="statCard">
+                        <span class="stat-num" id="statListings">0</span>
+                        <span class="stat-label">Active Listings</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h3 class="section-title"><span class="section-icon">⭐</span> Highly Recommended</h3>
+                <p class="section-sub">Top-rated picks from the Atenean community</p>
+            </div>
+            <div id="recommendedFeed" class="cards-grid"></div>
+
+        </section>
+
+        <!-- -------- SEARCH / BROWSE -------- -->
+        <section id="searchSection" class="page-section hidden" aria-labelledby="searchHeading">
+            <div class="section-header">
+                <h2 id="searchHeading" class="section-title"><span class="section-icon">🔍</span> Browse Listings</h2>
+            </div>
+
+            <div class="search-bar-row">
+                <div class="input-wrapper search-input-wrap">
+                    <span class="input-icon">🔍</span>
+                    <input type="text" id="searchInput" class="form-input" placeholder="Search products, services..."
+                        aria-label="Search listings">
+                </div>
+                <div class="filter-wrap">
+                    <select id="categoryFilter" class="form-select" aria-label="Filter by category">
+                        <option value="all">All Categories</option>
+                        <option value="food">🍜 Food &amp; Beverage</option>
+                        <option value="services">📚 Services &amp; Tutoring</option>
+                        <option value="retail">🛍️ Retail &amp; Merchandise</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="searchFeed" class="cards-grid"></div>
+        </section>
+
+        <!-- -------- SELL -------- -->
+        <section id="sellSection" class="page-section hidden" aria-labelledby="sellHeading">
+            <div class="section-header">
+                <h2 id="sellHeading" class="section-title"><span class="section-icon">📦</span> Promote Your Business
+                </h2>
+                <p class="section-sub">List your product or service and reach the Atenean community</p>
+            </div>
+
+            <div class="sell-layout">
+                <form class="sell-card" id="sellForm" novalidate>
+                    <div class="form-group">
+                        <label for="productName" class="form-label">Product / Business Name <span
+                                class="required-star">*</span></label>
+                        <input type="text" id="productName" class="form-input" placeholder="e.g. Homemade Bibingka"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productCategory" class="form-label">Category <span
+                                class="required-star">*</span></label>
+                        <select id="productCategory" class="form-select">
+                            <option value="food">🍜 Food &amp; Beverage</option>
+                            <option value="services">📚 Services &amp; Tutoring</option>
+                            <option value="retail">🛍️ Retail &amp; Merchandise</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDesc" class="form-label">Description <span
+                                class="required-star">*</span></label>
+                        <textarea id="productDesc" class="form-input form-textarea"
+                            placeholder="Describe what you're offering, pricing, availability..." required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPhone" class="form-label">Contact Number <span
+                                    class="optional-tag">Optional</span></label>
+                            <input type="tel" id="productPhone" class="form-input" placeholder="09XX XXX XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="productEmail" class="form-label">Alternative Email <span
+                                    class="optional-tag">Optional</span></label>
+                            <input type="email" id="productEmail" class="form-input" placeholder="yourname@email.com">
+                        </div>
+                    </div>
+
+                    <button type="button" id="postBtn" class="btn-primary btn-full">
+                        <span>Post Listing</span>
+                        <span class="btn-arrow">🚀</span>
+                    </button>
+                </form>
+
+                <aside class="sell-tips">
+                    <h4 class="tips-title">💡 Seller Tips</h4>
+                    <ul class="tips-list">
+                        <li>Use a clear, descriptive name so buyers can find you quickly.</li>
+                        <li>Include pricing info in your description for better engagement.</li>
+                        <li>Add a contact number for faster communication.</li>
+                        <li>Excellent reviews lead to more buyers — deliver quality!</li>
+                    </ul>
+                </aside>
+            </div>
+        </section>
+
+        <!-- -------- REVIEWS -------- -->
+        <section id="reviewSection" class="page-section hidden" aria-labelledby="reviewHeading">
+            <div class="section-header">
+                <h2 id="reviewHeading" class="section-title"><span class="section-icon">💬</span> Community Reviews</h2>
+                <p class="section-sub">See what Ateneans are saying, or leave a review yourself</p>
+            </div>
+            <div id="reviewFeed" class="cards-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer hidden" id="siteFooter">
+        <div class="footer-inner">
+            <span class="footer-logo">🛍️ AdNU Mart</span>
+            <span class="footer-copy">© 2025 Ateneo de Naga University · Exclusive for Ateneans</span>
+        </div>
+    </footer>
+
+    <!-- ===================== THEME TOGGLE ===================== -->
+    <button id="themeToggleBtn" class="theme-fab" aria-label="Toggle light/dark mode" title="Toggle theme">
+        <span class="theme-fab-icon" id="themeIcon">☀️</span>
+        <span class="theme-fab-label" id="themeLabel">Light</span>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
